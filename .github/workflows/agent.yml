@@ -16,6 +16,10 @@ jobs:
     uses: freaxnx01/agent-workflow/.github/workflows/agent-implement.yml@v2
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      # Optional (#824): selected by the issue's billing:team / billing:personal
+      # label for implement, review and self-fix; absent, CLAUDE_CODE_OAUTH_TOKEN.
+      CLAUDE_CODE_OAUTH_TOKEN_TEAM: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_TEAM }}
+      CLAUDE_CODE_OAUTH_TOKEN_PERSONAL: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_PERSONAL }}
     with:
       issue-number: ${{ github.event.issue.number }}
       agent: claude
